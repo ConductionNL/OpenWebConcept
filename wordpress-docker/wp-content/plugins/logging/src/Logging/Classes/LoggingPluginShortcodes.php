@@ -32,34 +32,30 @@ class LoggingPluginShortcodes
      * @param array $atts Holds properties that will be shown in the table, example shortcode [logging-table objectId="" objectTypeId=""]
      * @return string Returns table with cases
      */
-    public function logging_table_shortcode()
+    public function logging_table_shortcode($atts = null)
     {
 //        if (isset($_SESSION['user'])) {
 //            var_dump($_SESSION['user']['bsn']);
 //        }
         $loggingsList = $this->getLoggings();
-        $logs = $loggingsList['results'];
+        $logs = $loggingsList['hydra:member'];
 
-        var_dump($logs);
-
-        if (isset($atts)) {
-            $givenOptions = [];
-            foreach ($atts as $key => $att) {
-                $givenOptions[] = $key;
-            }
-
-            // Get all possible options for table
+//        var_dump($logs);
+//        var_dump($_SESSION['user']['bsn']);
+        if (isset($atts) && $atts != null) {
             $logOptions = [];
-            foreach ($logs[0] as $key => $property) {
-                $logOptions[$key] = $property;
+
+            if (isset($atts['logoptions'])) {
+                $logOptions = explode(", ", $atts['logoptions']);
             }
+
 
             // Lets create a table
             $logRows = [];
             foreach ($logs as $log) {
                 $newlogRow = "<tr>";
-                foreach ($givenOptions as $option) {
-                    if (isset($logOptions[$option])) {
+                foreach ($logOptions as $option) {
+                    if (isset($log[$option])) {
                         $newlogRow .= "<td>" . $log[$option] . "</td>";
                     }
                 }
@@ -68,7 +64,7 @@ class LoggingPluginShortcodes
             }
 
             $thead = "<thead><tr>";
-            foreach ($givenOptions as $option) {
+            foreach ($logOptions as $option) {
                 $theadbody .= "<th>" . ucfirst($option) . "</th>";
             }
             $thead .= $theadbody . "</tr></thead>";
@@ -84,6 +80,7 @@ class LoggingPluginShortcodes
                 $logRows[] = "<tr>
                   <td>" . $log['actieNaam'] . "</td>
                   <td>" . $log['handelingsNaam'] . "</td>
+                  <td>" . $log['verwerkingsnaam'] . "</td>
                 </tr";
             }
 
@@ -92,6 +89,7 @@ class LoggingPluginShortcodes
                     <tr>
                       <th>Actie naam</th>
                       <th>Handelings naam</th>
+                      <th>Verwerkings naam</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -101,6 +99,7 @@ class LoggingPluginShortcodes
                     <tr>
                       <th>Actie naam</th>
                       <th>Handelings naam</th>
+                      <th>Verwerkings naam</th>
                     </tr>
                   </tfoot>
                 </table>";
@@ -116,7 +115,7 @@ class LoggingPluginShortcodes
      */
     public function getLoggings()
     {
-        $url = get_option('logging_api_url', 'https://demodam.nl/api/v1');
+        $url = get_option('logging_api_url', 'https://conduction.demodam.nl');
         $key = get_option('logging_api_key', '45c1a4b6-59d3-4a6e-86bf-88a872f35845');
 
         if (!isset($_SESSION['user'])) {
@@ -140,6 +139,7 @@ class LoggingPluginShortcodes
             'method' => 'GET',
             'data_format' => 'body',
         ]);
+
 
         if (is_wp_error($data)) {
             return;

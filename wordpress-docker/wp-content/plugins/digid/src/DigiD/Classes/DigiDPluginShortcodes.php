@@ -99,10 +99,10 @@ class DigiDPluginShortcodes
 
         if (isset($_SESSION['user'])) {
             $usernameSpan = "<span ";
-            if(isset($atts['usernameclass'])) {
+            if (isset($atts['usernameclass'])) {
                 $usernameSpan .= "class=\"" . $atts['usernameclass'] . "\" ";
             }
-            if(isset($atts['usernamestyle'])) {
+            if (isset($atts['usernamestyle'])) {
                 $usernameSpan .= "style=\"" . $atts['usernamestyle'] . "\" ";
             }
             $usernameSpan .= ">" . $_SESSION['user']['naam'] . "</span>";
@@ -118,8 +118,7 @@ class DigiDPluginShortcodes
             "Signature" => ""
         ];
 
-        $atts['returnpath'] = '/digid';
-        $query['SAMLRequest'] = $this->encode($this->getSAMLRequest($atts['returnpath']));
+        $query['SAMLRequest'] = $this->encode($this->getSAMLRequest());
 
         // String samlrequest = getQueryParam("SAMLRequest");
         //String relaystate = getQueryParam("RelayState");
@@ -255,12 +254,13 @@ class DigiDPluginShortcodes
      * @param string $returnPath Path where to redirect to from digid
      * @return string
      */
-    public function getSAMLRequest(string $returnPath = null): string
+    public function getSAMLRequest(): string
     {
         $loginPath = get_option('digid_loginpath', 'https://digispoof.demodam.nl'); /*@todo why doesn't this pick the propper value */
 
-        if (isset($returnPath)) {
-            return '<?xml version="1.0" encoding="UTF-8"?>
+        $returnPath = '/digid';
+
+        return '<?xml version="1.0" encoding="UTF-8"?>
             <samlp:AuthnRequest
             xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
             xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
@@ -277,20 +277,7 @@ class DigiDPluginShortcodes
                     </saml:AuthnContextClassRef>
                 </samlp:RequestedAuthnContext>F
             </samlp:AuthnRequest>';
-        } else {
-            return '<?xml version="1.0" encoding="UTF-8"?>
-            <samlp:AuthnRequest
-            xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
-            xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
-            ID="_1330416073" Version="2.0" IssueInstant="2012-02-28T09:01:13Z" AssertionConsumerServiceIndex="0" AssertionConsumerServiceURL="' . get_bloginfo('url') . '" ProviderName="' . get_bloginfo('name') . '">
-                <saml:Issuer>' . get_bloginfo('url') . '</saml:Issuer>
-                <samlp:RequestedAuthnContext Comparison="minimum">
-                    <saml:AuthnContextClassRef>
-                        urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport
-                    </saml:AuthnContextClassRef>
-                </samlp:RequestedAuthnContext>
-            </samlp:AuthnRequest>';
-        }
+
     }
 
 

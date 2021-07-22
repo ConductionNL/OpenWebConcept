@@ -1,0 +1,10 @@
+{
+  "name": "Logging",
+  "version": "0.0.2",
+  "description": "Plugin voor het weergeven van verwerkings acties",
+  "author": "Open Webconcept",
+  "require" : {
+    "php": "^7.4.0",
+    "guzzlehttp/guzzle": "^6.3"
+    }
+  }

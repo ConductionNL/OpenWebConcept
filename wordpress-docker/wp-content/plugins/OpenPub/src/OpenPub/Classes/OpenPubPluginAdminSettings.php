@@ -106,40 +106,115 @@ class OpenPubPluginAdminSettings
      */
     public function openpub_options_page()
     {
-        add_menu_page(
-            'OpenPub',
-            'OpenPub',
-            'manage_options',
-            'openpub',
-            [$this, 'openpub_overview_page_html'],
-            '',
-            null
+        # Settings for custom admin menu
+        $page_title = 'OpenPub';
+        $menu_title = 'OpenPub';
+        $capability = 'post';
+        $menu_slug  = 'openpub';
+        $function   =  [$this, 'openpub_overview_page_html'];// Callback function which displays the page content.
+        $icon_url   = 'dashicons-admin-page';
+        $position   = null;
+
+        # Add custom admin menu
+        add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $function, $icon_url, $position );
+
+
+        $submenu_pages = array(
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Publication',
+                'menu_title'  => 'Publications',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit.php?post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Add publication',
+                'menu_title'  => 'Add publication',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'post-new.php?post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Audiences',
+                'menu_title'  => 'Audiences',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit-tags.php?taxonomy=openpub-audience&post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Type',
+                'menu_title'  => 'Type',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit-tags.php?taxonomy=openpub-type&post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Usage',
+                'menu_title'  => 'Usage',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit-tags.php?taxonomy=openpub-usage&post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Shows',
+                'menu_title'  => 'Shows',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit-tags.php?taxonomy=openpub-show-on&post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => $menu_slug,
+                'page_title'  => 'Skill',
+                'menu_title'  => 'Skill',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'edit-tags.php?taxonomy=openpub_skill&post_type=kiss_openpub_pub',
+                'function'    => null,// Uses the same callback function as parent menu.
+            ),
+
+            # Avoid duplicate pages. Add submenu page with same slug as parent slug.
+            array(
+                'parent_slug' => 'openpub',
+                'page_title'  => 'OpenPub | Configuration',
+                'menu_title'  => 'Configuration',
+                'capability'  => 'manage_options',
+                'menu_slug'   => 'openpub_configuration',
+                'function'    =>  [$this, 'openpub_options_page_html'],// Uses the same callback function as parent menu.
+            ),
         );
 
-        add_submenu_page(
-            'openpub',
-            'OpenPub | Posts',
-            'Posts',
-            'manage_options',
-            'openpub_posts',
-            [$this, 'openpub_posts_page_html']
-        );
-        add_submenu_page(
-            'openpub',
-            'OpenPub | Catalogi',
-            'Catalogi',
-            'manage_options',
-            'openpub_catalogi',
-            [$this, 'openpub_catalogi_page_html']
-        );
-        add_submenu_page(
-            'openpub',
-            'OpenPub | Configuration',
-            'Configuration',
-            'manage_options',
-            'openpub_configuration',
-            [$this, 'openpub_options_page_html']
-        );
+        # Add each submenu item to custom admin menu.
+        foreach ( $submenu_pages as $submenu ) {
+
+            add_submenu_page(
+                $submenu['parent_slug'],
+                $submenu['page_title'],
+                $submenu['menu_title'],
+                $submenu['capability'],
+                $submenu['menu_slug'],
+                $submenu['function']
+            );
+        }
+
     }
 
     /**

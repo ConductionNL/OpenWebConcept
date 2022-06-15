@@ -1,0 +1,10 @@
+{
+  "name": "cloudevents",
+  "version": "1.0.8",
+  "description": "CloudEvents plugin",
+  "author": "Conduction.nl",
+  "require" : {
+    "php": "^7.4.0",
+    "guzzlehttp/guzzle": "^6.3"
+    }
+  }

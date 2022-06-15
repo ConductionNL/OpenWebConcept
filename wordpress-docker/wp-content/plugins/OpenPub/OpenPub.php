@@ -64,6 +64,8 @@ function kiss_openpub_post_type() {
             'public'      => true,
             'has_archive' => true,
             'show_in_rest' => true,
+            'show_in_ui' => true,
+            //'show_in_menu' => 'openpub',
             'supports' => array(
                 'title',
                 'editor',
@@ -103,8 +105,8 @@ function kiss_openpub_taxonomie() {
         'show_in_rest' => true, // add support for Gutenberg editor
         'publicly_queryable' => true,
         'show_in_nav_menus' => true,
-        'show_in_rest' => true,
         'show_ui' => true,
+        'show_in_menu' => 'openpub',
         'show_tagcloud' => true,
         'show_admin_column' => true,
         'hierarchical' => false, // make it hierarchical (like categories)
@@ -135,8 +137,8 @@ function kiss_openpub_taxonomie() {
         'show_in_rest' => true, // add support for Gutenberg editor
         'publicly_queryable' => true,
         'show_in_nav_menus' => true,
-        'show_in_rest' => true,
         'show_ui' => true,
+        'show_in_menu' => 'openpub',
         'show_tagcloud' => true,
         'show_admin_column' => true,
         'hierarchical' => false, // make it hierarchical (like categories)
@@ -167,7 +169,7 @@ function kiss_openpub_taxonomie() {
         'show_in_rest' => true, // add support for Gutenberg editor
         'publicly_queryable' => true,
         'show_in_nav_menus' => true,
-        'show_in_rest' => true,
+        'show_in_menu' => 'openpub',
         'show_ui' => true,
         'show_tagcloud' => true,
         'show_admin_column' => true,
@@ -199,7 +201,6 @@ function kiss_openpub_taxonomie() {
         'show_in_rest' => true, // add support for Gutenberg editor
         'publicly_queryable' => true,
         'show_in_nav_menus' => true,
-        'show_in_rest' => true,
         'show_ui' => true,
         'show_tagcloud' => true,
         'show_admin_column' => true,
